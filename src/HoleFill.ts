@@ -4,7 +4,8 @@ import * as fs from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
 import * as process from 'process';
-import { GenAI, resolveModelSpec, tokenCount, AskOptions } from './GenAI';
+import type { AskOptions } from './GenAI';
+import { GenAI, resolveModelSpec, tokenCount } from './GenAI';
 
 const FILL = '{:FILL_HERE:}';
 const SYSTEM = [

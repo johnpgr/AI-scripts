@@ -6,7 +6,8 @@ import * as path from 'path';
 import * as process from 'process';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
-import { GenAI, resolveModelSpec, ResolvedModelSpec, ThinkingLevel, tokenCount } from './GenAI';
+import type { ResolvedModelSpec, ThinkingLevel } from './GenAI';
+import { GenAI, resolveModelSpec, tokenCount } from './GenAI';
 
 const execFileAsync = promisify(execFile);
 

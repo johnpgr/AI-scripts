@@ -4,7 +4,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as readline from 'readline';
-import { Command } from 'commander';
+import type { ResolvedModelSpec } from './GenAI';
 import { GenAI, resolveModelSpec } from './GenAI';
 import { exec } from 'child_process';
 import { promisify } from 'util';
@@ -71,12 +71,14 @@ Do not add any information beyond what has been explicitly asked.
  * Main application logic, handling user input and AI interactions.
  */
 async function main() {
-  const program = new Command();
-  program
-    .argument('<model>', 'Model shortcode')
-    .parse(process.argv);
+  const model = process.argv[2];
 
-  const [model] = program.args;
+  if (!model) {
+    console.error('Usage: chatsh <model>');
+    console.error('Example: chatsh s');
+    process.exit(1);
+  }
+
   const resolvedSpec = resolveModelSpec(model);
   const resolvedModelName = `${resolvedSpec.vendor}:${resolvedSpec.model}:${resolvedSpec.thinking}`;
   const ai = await GenAI(model);

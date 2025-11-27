@@ -1,10 +1,10 @@
 import * as fs from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
-import { AnthropicChat } from './Vendors/Anthropic';
-import { GoogleChat } from './Vendors/Google';
-import { OpenAIChat } from './Vendors/OpenAI';
-import { XAIChat } from './Vendors/xai';
+import { AnthropicChat } from './vendors/Anthropic';
+import { GoogleChat } from './vendors/Google';
+import { OpenAIChat } from './vendors/OpenAI';
+import { XAIChat } from './vendors/xai';
 import { countTokens } from 'gpt-tokenizer/model/gpt-4o';
 
 export const MODELS: Record<string, string> = {

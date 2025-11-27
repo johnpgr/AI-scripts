@@ -1,18 +1,19 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext"],
+    "types": ["bun-types"],
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
-    "outDir": "./dist",
-    "rootDir": "./",
+    "skipLibCheck": true,
     "baseUrl": ".",
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noEmit": true
   },
-  "include": ["*.ts", "Vendors/*.ts"],
-  "exclude": ["node_modules", "test-import.ts", "scripts/**/*"]
+  "include": ["src/**/*.ts", "build.ts"],
+  "exclude": ["node_modules", "dist"]
 }
