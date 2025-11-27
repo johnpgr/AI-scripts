@@ -4,7 +4,7 @@ import * as path from 'path';
 import { AnthropicChat } from './vendors/Anthropic';
 import { GoogleChat } from './vendors/Google';
 import { OpenAIChat } from './vendors/OpenAI';
-import { XAIChat } from './vendors/xai';
+import { XAIChat } from './vendors/xAi';
 import { countTokens } from 'gpt-tokenizer/model/gpt-4o';
 
 export const MODELS: Record<string, string> = {
